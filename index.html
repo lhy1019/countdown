@@ -221,7 +221,12 @@
     }
 
     // 等字型載好再開始（最多等 1.2 秒，網路慢就用備用字型）
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(begin);
+    if (document.fonts && document.fonts.load) {
+      Promise.all([
+        document.fonts.load('300 100px "Fraunces"', "0123456789"),
+        document.fonts.load('400 20px "Quicksand"', "take a deep breath")
+      ]).then(begin, begin);
+    }
     setTimeout(begin, 1200);
   })();
 </script>
