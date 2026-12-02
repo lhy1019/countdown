@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#1b1a2b">
+<meta name="theme-color" content="#2a2440">
 <title>breathe</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,7 +23,7 @@
     height: 100%;
     overflow: hidden;
     color: var(--ink);
-    background: #1b1a2b;
+    background: #201e33;
     -webkit-user-select: none;
     user-select: none;
     -webkit-tap-highlight-color: transparent;
@@ -35,12 +35,27 @@
     justify-content: center;
     min-height: 100vh;
     min-height: 100dvh;
+    /* 內容避開瀏海與 Home 條，背景則鋪滿到邊 */
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    box-sizing: border-box;
+  }
+
+  /* 背景層：固定定位並超出畫面上下，Safari 工具列、狀態列、Home 條後面也有漸層 */
+  .bg {
+    position: fixed;
+    top: -25vh;
+    bottom: -25vh;
+    left: -5vw;
+    right: -5vw;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
     background: linear-gradient(165deg, #2a2440 0%, #1e1d33 45%, #16202a 100%);
   }
 
   /* 慢慢漂動的柔和色塊 */
   .blob {
-    position: fixed;
+    position: absolute;
     width: 75vmax;
     height: 75vmax;
     border-radius: 50%;
@@ -48,9 +63,9 @@
     opacity: 0.35;
     pointer-events: none;
   }
-  .b1 { background: var(--lilac); top: -35vmax; left: -30vmax; animation: drift1 18s ease-in-out infinite alternate; }
-  .b2 { background: var(--peach); bottom: -40vmax; right: -30vmax; opacity: 0.28; animation: drift2 22s ease-in-out infinite alternate; }
-  .b3 { background: var(--mint); bottom: -30vmax; left: -40vmax; opacity: 0.16; animation: drift1 26s ease-in-out infinite alternate-reverse; }
+  .b1 { background: var(--lilac); top: -10vmax; left: -30vmax; animation: drift1 18s ease-in-out infinite alternate; }
+  .b2 { background: var(--peach); bottom: -15vmax; right: -30vmax; opacity: 0.28; animation: drift2 22s ease-in-out infinite alternate; }
+  .b3 { background: var(--mint); bottom: -5vmax; left: -40vmax; opacity: 0.16; animation: drift1 26s ease-in-out infinite alternate-reverse; }
 
   .stage {
     position: relative;
@@ -154,9 +169,11 @@
 </style>
 </head>
 <body>
-  <div class="blob b1"></div>
-  <div class="blob b2"></div>
-  <div class="blob b3"></div>
+  <div class="bg">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+  </div>
 
   <div class="stage">
     <div class="glow"></div>
