@@ -196,8 +196,70 @@
   @keyframes drift1 { to { transform: translate(12vmax, 10vmax) scale(1.1); } }
   @keyframes drift2 { to { transform: translate(-10vmax, -12vmax) scale(1.15); } }
 
+
+  /* ===== 凌晨 1:00–5:00：該睡覺了 ===== */
+  #night { display: none; flex-direction: column; align-items: center; text-align: center; }
+  .night .stage, .night #hint { display: none; }
+  .night #night { display: flex; }
+  .night .bg::after { content: ""; position: absolute; inset: 0; background: rgba(8, 9, 24, 0.55); }
+  .night .b2 { opacity: 0.1; }
+  .night .b3 { opacity: 0.06; }
+
+  #moon { width: calc(var(--size) * 0.95); height: calc(var(--size) * 0.95); overflow: visible; }
+  #moon .glowMoon { animation: breathe 6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  #moon .body { filter: drop-shadow(0 0 10px rgba(255, 228, 200, 0.25)); }
+  #moon .lid { fill: none; stroke: #7d6a9e; stroke-width: 1.6; stroke-linecap: round; opacity: 0.7; }
+  #moon .blushN { fill: var(--peach); opacity: 0.35; filter: url(#blushN); }
+  #moon .nstar { fill: var(--ink); opacity: 0.5; transform-box: fill-box; transform-origin: center; animation: twinkle 3.2s ease-in-out infinite; }
+  #moon .nstar.l { fill: var(--lilac); }
+  #moon .dot { fill: var(--ink); opacity: 0.35; animation: dotTw 4s ease-in-out infinite; }
+
+  .zzz { position: relative; width: 0; height: 0; }
+  .zzz span {
+    position: absolute;
+    left: calc(var(--size) * 0.18);
+    top: calc(var(--size) * -0.78);
+    font-family: "Quicksand", system-ui, sans-serif;
+    color: rgba(251, 243, 234, 0.7);
+    opacity: 0;
+    animation: zfloat 4.5s ease-in infinite;
+  }
+  .zzz span:nth-child(1) { font-size: min(5vw, 3vh); }
+  .zzz span:nth-child(2) { font-size: min(6.5vw, 4vh); animation-delay: 1.5s; }
+  .zzz span:nth-child(3) { font-size: min(8vw, 5vh); animation-delay: 3s; }
+
+  .nt {
+    margin: 3vh 0 0;
+    font-family: "Fraunces", "New York", Georgia, serif;
+    font-variation-settings: "SOFT" 100, "opsz" 144;
+    font-weight: 300;
+    font-size: min(10vw, 6vh);
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    opacity: 0;
+    animation: rise 1.4s 0.3s cubic-bezier(.2,.8,.2,1) forwards;
+  }
+  .ns {
+    margin: 2vh 0 0;
+    font-family: "Quicksand", system-ui, sans-serif;
+    font-size: min(4.2vw, 2.6vh);
+    letter-spacing: 0.25em;
+    padding-left: 0.25em;
+    color: rgba(251, 243, 234, 0.55);
+    opacity: 0;
+    animation: rise 1.4s 0.7s cubic-bezier(.2,.8,.2,1) forwards;
+  }
+  #night svg { opacity: 0; animation: rise 1.6s cubic-bezier(.2,.8,.2,1) forwards; }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); filter: blur(4px); } to { opacity: 1; transform: none; filter: blur(0); } }
+  @keyframes zfloat {
+    0%   { opacity: 0; transform: translate(0, 0) rotate(-8deg); }
+    20%  { opacity: 0.8; }
+    100% { opacity: 0; transform: translate(4vw, -9vh) rotate(8deg); }
+  }
+  @keyframes dotTw { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.1; } }
+
   @media (prefers-reduced-motion: reduce) {
-    .blob, .glow, #hint { animation: none !important; }
+    .blob, .glow, #hint, #moon *, .zzz span { animation: none !important; }
     #n.pop, .finished #n { animation-duration: 0.01s !important; }
   }
 </style>
@@ -255,6 +317,43 @@
     </svg>
   </div>
   <div id="hint">take a deep breath</div>
+
+  <div id="night">
+    <svg id="moon" viewBox="0 0 120 120" aria-hidden="true">
+      <defs>
+        <radialGradient id="moonGlow">
+          <stop offset="0%" stop-color="#ffe4c8" stop-opacity="0.22"/>
+          <stop offset="100%" stop-color="#c9b8ff" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="moonFill" cx="35%" cy="40%" r="80%">
+          <stop offset="0%" stop-color="#fff6ea"/>
+          <stop offset="100%" stop-color="#f1dcc8"/>
+        </radialGradient>
+        <mask id="crescent">
+          <rect width="120" height="120" fill="#fff"/>
+          <circle cx="74" cy="48" r="27" fill="#000"/>
+        </mask>
+        <filter id="blushN" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="2"/></filter>
+      </defs>
+      <circle class="glowMoon" cx="58" cy="62" r="48" fill="url(#moonGlow)"/>
+      <g mask="url(#crescent)">
+        <circle class="body" cx="58" cy="62" r="30" fill="url(#moonFill)"/>
+        <ellipse class="blushN" cx="42" cy="73" rx="4.5" ry="2.6"/>
+        <path class="lid" d="M37 64 Q41.5 68 46 64"/>
+      </g>
+      <g transform="translate(96 78) scale(0.9)"><path class="nstar " style="animation-delay:0s" d="M0 -6 Q1 -1 6 0 Q1 1 0 6 Q-1 1 -6 0 Q-1 -1 0 -6Z"/></g>
+      <g transform="translate(20 26) scale(0.7)"><path class="nstar l" style="animation-delay:1.1s" d="M0 -6 Q1 -1 6 0 Q1 1 0 6 Q-1 1 -6 0 Q-1 -1 0 -6Z"/></g>
+      <g transform="translate(104 30) scale(0.55)"><path class="nstar " style="animation-delay:2s" d="M0 -6 Q1 -1 6 0 Q1 1 0 6 Q-1 1 -6 0 Q-1 -1 0 -6Z"/></g>
+      <g transform="translate(24 100) scale(0.6)"><path class="nstar l" style="animation-delay:0.6s" d="M0 -6 Q1 -1 6 0 Q1 1 0 6 Q-1 1 -6 0 Q-1 -1 0 -6Z"/></g>
+      <circle class="dot" cx="86" cy="100" r="0.9"/>
+      <circle class="dot" cx="12" cy="60" r="0.8" style="animation-delay:1.3s"/>
+      <circle class="dot" cx="70" cy="10" r="0.7" style="animation-delay:2.4s"/>
+      <circle class="dot" cx="110" cy="58" r="0.8" style="animation-delay:0.7s"/>
+    </svg>
+    <div class="zzz" aria-hidden="true"><span>z</span><span>z</span><span>z</span></div>
+    <h1 class="nt">time to sleep</h1>
+    <p class="ns">it&rsquo;s <span id="clock"></span> &middot; put the phone down</p>
+  </div>
 
 <script>
   (function () {
@@ -318,6 +417,21 @@
         setTimeout(tick, 1000 - ((Date.now() - start) % 1000));
       }
       tick();
+    }
+
+    // 凌晨 1:00–5:00 改顯示「該睡覺了」。?night=1 強制顯示、?night=0 強制關閉（方便測試）
+    var nightParam = new URLSearchParams(location.search).get("night");
+    var hour = new Date().getHours();
+    if (nightParam === "1" || (nightParam !== "0" && hour >= 1 && hour < 5)) {
+      document.body.classList.add("night");
+      var clock = document.getElementById("clock");
+      var renderClock = function () {
+        var d = new Date(), h = d.getHours() % 12 || 12, m = d.getMinutes();
+        clock.textContent = h + ":" + (m < 10 ? "0" : "") + m + (d.getHours() < 12 ? " am" : " pm");
+      };
+      renderClock();
+      setInterval(renderClock, 15000);
+      return;
     }
 
     // 等字型載好再開始（最多等 1.2 秒，網路慢就用備用字型）
