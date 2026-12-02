@@ -197,7 +197,7 @@
   @keyframes drift2 { to { transform: translate(-10vmax, -12vmax) scale(1.15); } }
 
 
-  /* ===== 凌晨 1:00–5:00：該睡覺了 ===== */
+  /* ===== 凌晨 1:00–6:00：該睡覺了 ===== */
   #night { display: none; flex-direction: column; align-items: center; text-align: center; }
   .night .stage, .night #hint { display: none; }
   .night #night { display: flex; }
@@ -245,6 +245,7 @@
     font-size: min(4.2vw, 2.6vh);
     letter-spacing: 0.25em;
     padding-left: 0.25em;
+    line-height: 2;
     color: rgba(251, 243, 234, 0.55);
     opacity: 0;
     animation: rise 1.4s 0.7s cubic-bezier(.2,.8,.2,1) forwards;
@@ -352,7 +353,7 @@
     </svg>
     <div class="zzz" aria-hidden="true"><span>z</span><span>z</span><span>z</span></div>
     <h1 class="nt">time to sleep</h1>
-    <p class="ns">it&rsquo;s <span id="clock"></span> &middot; put the phone down</p>
+    <p class="ns">it&rsquo;s <span id="clock"></span><br>put the phone down</p>
   </div>
 
 <script>
@@ -419,10 +420,10 @@
       tick();
     }
 
-    // 凌晨 1:00–5:00 改顯示「該睡覺了」。?night=1 強制顯示、?night=0 強制關閉（方便測試）
+    // 凌晨 1:00–6:00 改顯示「該睡覺了」。?night=1 強制顯示、?night=0 強制關閉（方便測試）
     var nightParam = new URLSearchParams(location.search).get("night");
     var hour = new Date().getHours();
-    if (nightParam === "1" || (nightParam !== "0" && hour >= 1 && hour < 5)) {
+    if (nightParam === "1" || (nightParam !== "0" && hour >= 1 && hour < 6)) {
       document.body.classList.add("night");
       var clock = document.getElementById("clock");
       var renderClock = function () {
