@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#000000">
+<title>倒數</title>
+<style>
+  html, body {
+    margin: 0;
+    height: 100%;
+    background: #000;
+    color: #fff;
+    overflow: hidden;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Helvetica Neue", sans-serif;
+  }
+  #n {
+    font-size: min(60vw, 50vh);
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  #hint {
+    margin-top: 2vh;
+    font-size: min(6vw, 4vh);
+    letter-spacing: 0.3em;
+    opacity: 0.7;
+  }
+</style>
+</head>
+<body>
+  <div id="n"></div>
+  <div id="hint">深呼吸</div>
+<script>
+  (function () {
+    var raw = parseInt(new URLSearchParams(location.search).get("s"), 10);
+    var s = (isFinite(raw) && raw > 0) ? Math.min(raw, 3600) : 3;
+    var n = document.getElementById("n");
+    var hint = document.getElementById("hint");
+    var start = Date.now();
+
+    function tick() {
+      var left = s - Math.floor((Date.now() - start) / 1000);
+      if (left <= 0) {
+        n.textContent = "🙂";
+        hint.style.visibility = "hidden";
+        return;
+      }
+      n.textContent = left;
+      setTimeout(tick, 1000 - ((Date.now() - start) % 1000));
+    }
+    tick();
+  })();
+</script>
+</body>
+</html>
